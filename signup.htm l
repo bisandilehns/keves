@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - Keves</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* ==================== Navbar (matches Sign In) ==================== */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #000;
+      padding: 5px 20px;
+      height: 90px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo img {
+      height: 85px;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .search-container input {
+      padding: 5px;
+      width: 200px;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .buttons button {
+      background-color: white;
+      border: none;
+      padding: 5px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .buttons button:hover {
+      background-color: lightgray;
+    }
+
+    /* ==================== Menu Bar (matches Sign In) ==================== */
+    .menu-bar {
+      background-color: #333;
+      overflow: visible;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 20px;
+      height: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-bar a,
+    .menu-bar button {
+      color: white;
+      text-decoration: none;
+      padding: 8px 15px;
+      background-color: #333;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .menu-bar a:hover,
+    .menu-bar button:hover {
+      background-color: #ddd;
+      color: black;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+      z-index: 999;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #333;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      top: 100%;
+      left: 0;
+      z-index: 9999;
+    }
+
+    .dropdown-content a {
+      color: white;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+
+    .dropdown.active .dropdown-content {
+      display: block;
+    }
+
+    .dropdown .dropbtn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 15px;
+      background-color: inherit;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .dropdown .arrow {
+      margin-left: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* ==================== Sign-Up Form Styling ==================== */
+    .sign-up-container {
+      background-color: white;
+      padding: 25px 20px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      margin: 50px auto;
+    }
+
+    .sign-up-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .sign-up-container label {
+      font-size: 14px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .sign-up-container input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      margin-top: 5px; /* Space between label and input */
+    }
+
+    .sign-up-container input[type="submit"] {
+      background-color: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 12px;
+    }
+
+    .sign-up-container input[type="submit"]:hover {
+      background-color: darkgreen;
+    }
+
+    .sign-up-container p {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .sign-up-container p a {
+      text-decoration: none;
+      color: green;
+    }
+
+    .sign-up-container p a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo.png" alt="Logo" />
+    </div>
+    <div class="search-container">
+      <input type="text" placeholder="Search..." />
+    </div>
+    <div class="buttons">
+      <a href="cart.html"><button>Cart</button></a>
+      <a href="signin.html"><button>Sign In</button></a>
+      <button id="myProfileBtn" style="display: none;" onclick="viewProfile()">My Profile</button>
+    </div>
+  </nav>
+
+  <!-- Menu Bar -->
+  <div class="menu-bar">
+    <a href="keves.html"><button>HOME</button></a>
+    <div class="dropdown" onclick="toggleDropdown(event)">
+      <button class="dropbtn">SHOP <span class="arrow">&#9660;</span></button>
+      <div class="dropdown-content">
+        <a href="clothing.html">Clothing</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="gifts.html">Gifts</a>
+        <a href="bibles.html">Bibles</a>
+        <a href="books.html">Books</a>
+      </div>
+    </div>
+    <div class="dropdown" onclick="toggleDropdown(event)">
+      <button class="dropbtn">RESOURCES <span class="arrow">&#9660;</span></button>
+      <div class="dropdown-content">
+        <a href="orthodoxy.html">Orthodoxy</a>
+        <a href="catholicism.html">Catholicism</a>
+        <a href="protestant.html">Protestant</a>
+        <a href="baptist.html">Baptist</a>
+        <a href="anglican.html">Anglican</a>
+        <a href="methodist.html">Methodist</a>
+        <a href="lutheran.html">Lutheran</a>
+        <a href="pentecostal.html">Pentecostal</a>
+      </div>
+    </div>
+    <a href="support.html"><button>SUPPORT</button></a>
+  </div>
+
+  <!-- Sign-Up Form -->
+  <div class="sign-up-container">
+    <h2>Create Account</h2>
+    <form action="signUpSubmit.html" method="POST">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" placeholder="Choose a username" required>
+      
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Create a password" required>
+      
+      <label for="confirmPassword">Confirm Password:</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required>
+      
+      <input type="submit" value="Sign Up">
+    </form>
+
+    <p>Already have an account? <a href="signin.html">Sign In</a></p>
+  </div>
+
+  <script>
+    function toggleDropdown(event) {
+      event.stopPropagation(); // Prevent bubbling
+      const dropdowns = document.querySelectorAll('.dropdown');
+      dropdowns.forEach(drop => {
+        if (drop !== event.currentTarget) {
+          drop.classList.remove('active');
+        }
+      });
+      event.currentTarget.classList.toggle('active');
+    }
+
+    // Close dropdown if clicked outside
+    window.onclick = function (event) {
+      if (!event.target.matches('.dropbtn') && !event.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+          dropdown.classList.remove('active');
+        });
+      }
+    };
+  </script>
+
+</body>
+</html>
+

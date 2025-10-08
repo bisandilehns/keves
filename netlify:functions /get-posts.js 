@@ -1,0 +1,7 @@
+import { neon } from '@netlify/neon';
+
+export default async function handler(req, res) {
+  const sql = neon(); // connects to your database
+  const posts = await sql`SELECT * FROM posts`; // gets all posts
+  return res.status(200).json(posts); // sends the data back
+}
